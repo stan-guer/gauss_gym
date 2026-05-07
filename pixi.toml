@@ -1,0 +1,36 @@
+[workspace]
+name = "gauss_gym"
+version = "0.1.0"
+description = "gauss_gym development environment (pixi replacement for conda)"
+authors = []
+# conda-forge ships cuda-toolkit 12.x; the original `nvidia/label/cuda-12.1.0`
+# channel is not mirrored on prefix.dev (404 on noarch/repodata.json).
+channels = ["https://prefix.dev/conda-forge"]
+platforms = ["linux-64"]
+
+# Reuse the existing conda activate hook unchanged.
+# Pixi sets CONDA_PREFIX to the env root (.pixi/envs/default) for compatibility,
+# so the script's CONDA_PREFIX/include and CONDA_PREFIX/lib references resolve correctly.
+[activation]
+scripts = ["build/conda_env/activate.d/env_vars.sh"]
+
+[dependencies]
+python = "3.8.*"
+# CUDA 12.4 is the minimum that ships <cuda/std/optional> in libcudacxx,
+# which gsplat (commit bfa5e98) requires. Original env.yml pinned 12.1 but
+# that pre-dates this gsplat dep.
+cuda-version = "12.4.*"
+cuda-toolkit = "12.4.*"
+gcc_linux-64 = "11.*"
+gxx_linux-64 = "11.*"
+sysroot_linux-64 = "2.17.*"
+cmake = "*"
+ninja = "*"
+libxcrypt = "*"
+libxcrypt1 = "*"
+setuptools = "*"
+uv = "*"
+ffmpeg = "*"
+s5cmd = "*"
+unzip = "*"
+zlib = "*"
